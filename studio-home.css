@@ -84,3 +84,13 @@ html{scroll-padding-top:1.1rem}
 .release{border-top:1px solid var(--line)}
 @media(max-width:800px){.feature-row,.feature-row:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.feature-row:nth-of-type(even) figure,.feature-row:nth-of-type(even) .feature-copy{grid-column:auto;grid-row:auto}.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.detail-grid,.more-grid{grid-template-columns:1fr}.topbar nav{padding-left:0;flex-wrap:wrap;gap:.35rem 1rem}.feature-list{font-size:.93rem}}
+
+.value-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding-bottom:clamp(1.55rem,4vw,3rem)}
+.value-strip article{padding:1rem 1.15rem;background:#192a48b8;border:1px solid #3e587e;border-radius:.72rem}
+.value-strip h2{font-size:1.08rem;line-height:1.3;letter-spacing:normal}
+.value-strip p,.buyer-answers dd{color:var(--muted);margin:.42rem 0 0;font-size:.95rem}
+.fit-section{border-top:1px solid var(--line)}
+.buyer-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.25rem 0 0}
+.buyer-answers div{border-top:2px solid #526eaa;padding-top:.73rem}
+.buyer-answers dt{font-weight:730}
+@media(max-width:680px){.value-strip,.buyer-answers{grid-template-columns:1fr;gap:.72rem}}
