@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://bloodchild8906.github.io/distinct-gallery.jpg">
 <meta name="theme-color" content="#101c32">
 <link rel="icon" type="image/png" href="./card-engine-studio.png">
-<link rel="stylesheet" href="./studio-home.css?v=crossroads">
+<link rel="stylesheet" href="./studio-home.css?v=launch-guide">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,19 +23,18 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="headline">
-    <div class="hero-copy"><p class="eyebrow"><span></span> Card game creation studio for Windows</p>
-    <h1 id="headline">Make the card game<br><em>you want to play.</em></h1>
-    <p class="lead">Design a set, define how a turn works, then play a match and see why a move resolved. Keep your cards, rules, boards, and screens together as you iterate.</p>
-    <div class="actions"><a class="button primary" href="#studio">Explore the product tour</a><a class="button secondary" href="./docs.html#st-09">Follow a real example</a></div>
-    <p class="byline"><strong>In development.</strong> No public installer or checkout yet. <a href="#availability">See release status</a></p></div>
-    <figure class="hero-art"><a class="screen zoom" href="./distinct-gallery.jpg"><img src="./distinct-gallery.jpg" width="1440" height="900" alt="Card Library gallery showing six illustrated demo cards, a full Astral Archivist card preview, filters, and validation" fetchpriority="high"></a><figcaption>Astral Crossroads · Six cards and three card types <span>Open full size ↗</span></figcaption></figure>
-  </section>
-  <section class="wrap value-strip" aria-label="What makes Studio different">
-    <article><h2>Change the game, not the code.</h2><p>Edit a card, turn step, or zone and test the change in the same project.</p></article>
-    <article><h2>Build once, reuse often.</h2><p>Reuse layouts, board groups, and screen components as your game grows.</p></article>
-    <article><h2>Keep an editable copy.</h2><p>Save your work in one <code>.cengine</code> file, then choose the export that fits your build.</p></article>
-  </section>
+<section class="hero launch-hero wrap" aria-labelledby="headline">
+<div class="hero-copy"><p class="eyebrow"><span></span> Card game creation studio for Windows</p><h1 id="headline">Design the cards.<br><em>Play the rules.</em></h1>
+<p class="lead">Build an original card game from the first layout to the first test match. Change a rule or a card, see what it does at the table, and keep everything in one editable project.</p>
+<div class="actions"><a class="button primary" href="./docs.html#st-09">Try the guided walkthrough</a><a class="button secondary" href="#studio">Explore the tools</a></div>
+<p class="byline"><strong>In development.</strong> No public installer or checkout yet. <a href="#availability">Release status</a></p></div>
+<figure class="showcase-deck"><div class="face-fan"><a href="./distinct-tactic.jpg" title="Open the Tactic in Card Editor"><img src="./distinct-tactic-face.jpg" width="426" height="597" alt="Tactic card with a panoramic action scene and response timing"></a><a href="./distinct-unit.jpg" title="Open the Unit in Card Editor"><img src="./distinct-unit-face.jpg" width="426" height="597" alt="Unit card with a tall portrait and paired power and health" fetchpriority="high"></a><a href="./distinct-relic.jpg" title="Open the Relic in Card Editor"><img src="./distinct-relic-face.jpg" width="426" height="597" alt="Relic card with a circular artifact medallion and a charge count"></a></div>
+<figcaption>Three editable card types from Astral Crossroads <a href="#card-editor">Compare the layouts ↗</a></figcaption></figure>
+</section>
+  <nav class="wrap entry-grid" aria-label="Find your starting point">
+<a href="#card-editor"><span>01 · Make the cards</span><strong>Give each type a design of its own.</strong><span>See Unit, Tactic, and Relic →</span></a>
+<a href="#rules-language"><span>02 · Make it play</span><strong>Write rules you can actually test.</strong><span>See the language and turn flows →</span></a>
+<a href="#export"><span>03 · Package your project</span><strong>Keep an editable copy. Export what you need.</strong><span>See project and client outputs →</span></a></nav>
   <section class="wrap workflow" id="workflow" aria-labelledby="workflow-title">
     <div class="section-intro">
       <p class="eyebrow">The workflow</p>
@@ -45,7 +44,7 @@
     <ol class="steps">
       <li><span class="step-label">Design</span><h3>Cards and boards</h3><p>Build reusable card layouts, organize your card library, and place zones for each player on the board.</p></li>
       <li><span class="step-label">Author</span><h3>Rules you define</h3><p>Set phases, actions, and triggers in Studio. Your generated server interprets the rules you authored.</p></li>
-      <li><span class="step-label">Test</span><h3>Play the next turn</h3><p>Run a match in Playtest to see what happens when cards are played and rules interact.</p></li>
+      <li><span class="step-label">Test</span><h3>Play the next turn</h3><p>Run a match to verify card effects and responses. The current simulator uses the authored board as a reference; making it the live surface is queued.</p></li>
       <li><span class="step-label">Export</span><h3>Take it to the next build</h3><p>Save a portable <code>.cengine</code> project and export supported client targets and a dedicated server.</p></li>
     </ol>
   </section>
