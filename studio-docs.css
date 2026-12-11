@@ -2,3 +2,6 @@
 
 .help-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.15rem 0 0}.help-shortcuts>div{padding:.95rem 1rem;border:1px solid #655080;border-radius:.7rem;background:#241d37}.help-shortcuts h2{font-size:1rem;letter-spacing:normal;margin-bottom:.45rem}.help-shortcuts a{display:inline-block;margin:.22rem .75rem .15rem 0}.doc-card,.docs-side nav,.doc-search{background:#211a35}.doc-card .doc-figure{margin:1rem 0}.doc-card .doc-figure figcaption{font-size:.83rem}.doc-card .doc-figure .screen{box-shadow:none}
 @media(max-width:660px){.help-shortcuts{grid-template-columns:1fr}}
+
+.doc-card h4{font-size:1.04rem;margin:1rem 0 .38rem;color:var(--accent)}.guide-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.85rem 0}.doc-card>.guided-shot{margin:1rem 0}.doc-card .guided-shot .screen{box-shadow:none}.doc-card .guided-shot figcaption{font-size:.79rem}.doc-card .language-examples{margin:.8rem 0}
+@media(max-width:720px){.guide-visuals{grid-template-columns:1fr}}
