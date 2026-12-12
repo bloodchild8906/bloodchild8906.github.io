@@ -1,6 +1,7 @@
 
 'use strict';
 const form=document.querySelector('.book-search'),query=document.getElementById('guide-query'),results=document.querySelector('.book-results'),landing=document.querySelector('.book-landing'),manual=document.querySelector('.book-manual'),trail=document.querySelector('.book-breadcrumb'),pager=document.querySelector('.book-pagination'),topicMenu=document.querySelector('.book-topics');
+const outline=document.querySelector('.book-outline');
 const groups=[...manual.querySelectorAll('.doc-section')].map(node=>({node,id:node.id,title:node.querySelector('h2').textContent,cards:[]}));
 const all=groups.flatMap(group=>group.cards=[...group.node.querySelectorAll('.doc-card')].map(node=>({
  node,group,id:node.id,title:node.querySelector('h3').textContent,
@@ -29,6 +30,21 @@ function render(move=false){
  for(const a of topicMenu.querySelectorAll('nav a')){if(a.hash==='#'+(guide?.group.id||group?.id))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
  if(words.length){const found=all.filter(c=>words.every(w=>c.text.includes(w)));list(found,found.length+' '+(found.length===1?'guide':'guides')+' found');}
  else if(showTopic)list(group.cards,group.title);
+ if(outline){
+  const headings=showGuide?[...guide.node.querySelectorAll('h4')]:[];
+  outline.hidden=!headings.length;
+  const title=document.createElement('strong');title.textContent='On this page';
+  outline.replaceChildren(title);
+  for(const [i,h] of headings.entries()){
+   if(!h.id)h.id=guide.id+'-section-'+(i+1);
+   const jump=link(h.textContent,h.id);
+   jump.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault(); h.tabIndex=-1; h.focus({preventScroll:true}); h.scrollIntoView({block:'start'});
+   });
+   outline.append(jump);
+  }
+ }
  if(showGuide){const a=trail.querySelector('[data-guide-topic]');a.href='#'+guide.group.id;a.textContent=guide.group.title;
   pager.replaceChildren();const i=all.indexOf(guide);
   if(i>0)pager.append(link('← '+all[i-1].title,all[i-1].id));if(i<all.length-1)pager.append(link(all[i+1].title+' →',all[i+1].id));
