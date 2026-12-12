@@ -48,3 +48,14 @@ html.screenshot-preview-open { overflow: hidden; }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+button.screenshot-thumbnail {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  text-align: inherit;
+  color: inherit;
+}
+button.card-sample.screenshot-thumbnail { padding: 0; }
+button.screenshot-thumbnail:focus-visible { outline: 2px solid #c4b9ff; outline-offset: 3px; }
+[data-screenshot]:not(button) { cursor: default; }

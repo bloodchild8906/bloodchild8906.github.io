@@ -14,30 +14,31 @@
   let opener;
   let backdropStart = false;
 
-  function thumbnailLink(a) {
-    if (!a?.querySelector('img') || a.hasAttribute('download')) return false;
-    const url = new URL(a.href);
-    return url.origin === location.origin && /\.(?:png|jpe?g|webp|gif|avif)$/i.test(url.pathname);
-  }
-
-  for (const a of document.querySelectorAll('a[href]')) {
-    if (!thumbnailLink(a)) continue;
-    a.classList.add('screenshot-thumbnail');
-    a.setAttribute('aria-haspopup', 'dialog');
-    a.title ||= 'Enlarge screenshot';
+  for (const frame of document.querySelectorAll('[data-screenshot]')) {
+    const thumbnail = frame.querySelector('img');
+    if (!thumbnail) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = frame.className;
+    button.classList.add('screenshot-thumbnail');
+    button.dataset.screenshot = frame.dataset.screenshot;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-label', 'Enlarge: ' + (thumbnail.alt || 'Studio screenshot'));
+    button.title = 'Enlarge screenshot';
+    button.append(...frame.childNodes);
+    frame.replaceWith(button);
   }
 
   document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const a = event.target.closest('a[href]');
-    if (!thumbnailLink(a)) return;
-    event.preventDefault();
-    opener = a;
-    image.alt = a.querySelector('img').alt;
-    caption.textContent = a.closest('figure')?.querySelector('figcaption')?.textContent.trim() || image.alt || 'Studio screenshot';
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
+    const button = event.target.closest('button.screenshot-thumbnail');
+    if (!button) return;
+    opener = button;
+    image.alt = button.querySelector('img').alt;
+    caption.textContent = button.closest('figure')?.querySelector('figcaption')?.textContent.trim() || image.alt || 'Studio screenshot';
     dialog.showModal();
     document.documentElement.classList.add('screenshot-preview-open');
-    image.src = a.href;
+    image.src = button.dataset.screenshot;
   });
 
   close.addEventListener('click', () => dialog.close());
