@@ -8,6 +8,10 @@ const all=groups.flatMap(group=>group.cards=[...group.node.querySelectorAll('.do
  refs:node.querySelector('.doc-codes').textContent.replace(/^Feature references: |^Guide: /,'').toLowerCase().trim().split(/\s+/),
  text:(group.title+' '+node.textContent).toLowerCase()
 })));
+for(const count of document.querySelectorAll('[data-topic-count]')){
+ const size=groups.find(group=>group.id===count.dataset.topicCount)?.cards.length;
+ if(size){count.textContent=size+(size===1?' guide':' guides');count.hidden=false;}
+}
 const byID=new Map(all.flatMap(card=>[...new Set([card.id,...card.refs])].map(id=>[id,card])));
 const link=(title,hash)=>{const a=document.createElement('a');a.textContent=title;a.href='#'+hash;return a};
 const small=text=>{const s=document.createElement('small');s.textContent=text;return s};

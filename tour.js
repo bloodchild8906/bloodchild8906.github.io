@@ -22,3 +22,17 @@ links.forEach((a,i)=>a.addEventListener('click',e=>{
  e.preventDefault();choose(i);
  if(a.hash!==location.hash)history.pushState(null,'',a.hash);
 }));
+
+const showcase=document.querySelector('.hero-showcase');
+if(showcase){
+ const switcher=showcase.querySelector('.showcase-controls');
+ const buttons=[...switcher.querySelectorAll('button')];
+ for(const button of buttons)button.addEventListener('click',()=>{
+  for(const option of buttons){
+   const active=option===button;
+   option.setAttribute('aria-pressed',String(active));
+   document.getElementById(option.getAttribute('aria-controls')).hidden=!active;
+  }
+ });
+ switcher.hidden=false;
+}
