@@ -1,0 +1,50 @@
+html.screenshot-preview-open { overflow: hidden; }
+.screenshot-thumbnail { cursor: zoom-in; }
+.screenshot-lightbox {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: .65rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #565c78;
+  border-radius: .9rem;
+  background: #141827;
+  color: #f2f3fa;
+  box-shadow: 0 16px 48px #0008;
+}
+.screenshot-lightbox[open] { display: grid; gap: .6rem; }
+.screenshot-lightbox::backdrop { background: #090b16df; }
+.screenshot-lightbox button {
+  justify-self: end;
+  min-height: 44px;
+  padding: .3rem .75rem;
+  border: 1px solid #737b9c;
+  border-radius: .55rem;
+  background: #262c45;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.screenshot-lightbox button:focus-visible { outline: 2px solid #c4b9ff; outline-offset: 2px; }
+.screenshot-lightbox figure { margin: 0; }
+.screenshot-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 10rem);
+  max-height: max(90px, calc(100dvh - 10rem));
+  object-fit: contain;
+  margin-inline: auto;
+}
+.screenshot-lightbox figcaption {
+  margin-top: .5rem;
+  padding-inline: .25rem;
+  color: #d3d6e7;
+  font-size: .9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
