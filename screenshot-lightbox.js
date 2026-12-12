@@ -35,7 +35,14 @@
     if (!button) return;
     opener = button;
     image.alt = button.querySelector('img').alt;
-    caption.textContent = button.closest('figure')?.querySelector('figcaption')?.textContent.trim() || image.alt || 'Studio screenshot';
+    const legend = button.closest('figure')?.querySelector('figcaption')?.cloneNode(true);
+    if (legend) {
+      for (const part of legend.querySelectorAll('a, span, [aria-hidden="true"]')) {
+        const isHint = /^(?:Enlarge screenshot|Open full size)(?:\s*[↗→])?$/i.test(part.textContent.trim());
+        if (part.matches('a, [aria-hidden="true"]') || isHint) part.remove();
+      }
+    }
+    caption.textContent = legend?.textContent.replace(/\s+/g, ' ').trim() || image.alt || 'Studio screenshot';
     dialog.showModal();
     document.documentElement.classList.add('screenshot-preview-open');
     image.src = button.dataset.screenshot;
