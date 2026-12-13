@@ -1,0 +1,81 @@
+/* The product homepage and handbook intentionally share one palette. */
+:root {
+  color-scheme: light;
+  --ink: #261f35;
+  --body: #463b54;
+  --muted: #5f536e;
+  --quiet: #5f536e;
+  --paper: #f7f4f1;
+  --card: #fffdfb;
+  --white: #fffdfb;
+  --line: #ded4df;
+  --accent: #5f3e80;
+  --link: #5f3e80;
+  --plum: #2c203d;
+  --plum-deep: #20182d;
+  --plum-soft: #f0e6f6;
+  --gold: #f0cc8d;
+  --honey: #795314;
+  --frame: #40334f;
+}
+:focus-visible, a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline-color: var(--accent); }
+.site-header { background: var(--plum-deep); border-color: var(--frame); }
+.site-header .brand, .topbar nav a, .topbar .nav-guide { color: #fdf7ff; }
+.topbar .nav-guide { background: #3f2c53; border-color: #9b79b0; }
+.status-dot { background: #9a6821; }
+.button.primary { background: var(--accent); color: #fff; }
+.button.primary:hover { background: #4c3069; }
+.button.secondary, .button.secondary:hover { border-color: #c9b7d2; }
+.frame { background: var(--plum-deep); border-color: var(--frame); }
+.frame.screenshot-thumbnail:hover { box-shadow: 0 0 0 2px #9b6db8; }
+.pip, .play-proof { background: var(--plum-soft); border-color: #d9c6e2; }
+.extra-grid article { border-top-color: #d2badf; }
+.release {
+  background: var(--plum);
+  border-color: var(--frame);
+  color: #fff8ff;
+}
+.release .eyebrow, .release .price strong { color: var(--gold); }
+.release .status-dot { background: var(--gold); }
+.release p:not(.eyebrow), .release .price span, .release .price small { color: #e8dded; }
+.release .price { border-color: #765d85; }
+.release .button.primary { color: #30203b; background: var(--gold); }
+.release .button.primary:hover { background: #ffe2ae; }
+.book-bar { background: var(--plum-deep); border-color: var(--frame); }
+.book-bar nav a, .book-brand-tag { color: #e8dded; }
+.book-landing { background: var(--plum); color: #fff8ff; }
+.book-landing .book-kicker { color: var(--gold); }
+.book-landing .guide-cover p:not(.book-kicker) { color: #e8dded; }
+.book-paths a, .book-directory a, .doc-card, .book-results, .book-topics, .book-pagination a { background: var(--card); }
+.book-topics nav a:is(:hover,[aria-current]),
+.book-paths a:is(:hover,:focus-visible),
+.book-directory a:is(:hover,:focus-visible),
+.book-list a:hover { background: var(--plum-soft); color: var(--link); }
+.book-directory small, .guide-table th, .language-examples article { background: var(--plum-soft); color: var(--plum); }
+.doc-card .doc-check, .doc-callout { background: var(--plum-soft); border-left-color: #8963a0; color: var(--plum); }
+.doc-card pre, .language-examples pre { background: var(--plum-deep); color: #fbf4ff; }
+.book-update { border: 1px solid #715985; background: #3a2a4c; padding: .75rem .9rem; border-radius: .55rem; margin-top: 1rem; color: #f5edfa; }
+.book-update strong, .book-update a { color: #ffe1a8; }
+.screenshot-lightbox { background: var(--plum-deep); color: #fff7ff; border-color: #87699e; }
+.screenshot-lightbox > button { background: var(--gold); color: #30203b; border-color: var(--gold); }
+.screenshot-lightbox > button:focus-visible { outline-color: #fff; }
+
+.studio-docs {
+  --ink: #261f35;
+  --body: #463b54;
+  --quiet: #5f536e;
+  --paper: #f7f4f1;
+  --line: #ded4df;
+  --accent: #5f3e80;
+  --link: #5f3e80;
+  --gold: #f0cc8d;
+  background: var(--paper);
+  color: var(--ink);
+}
+.studio-docs .book-bar { background: var(--plum-deep); border-color: var(--frame); }
+.studio-docs .guide-cover { background: var(--plum); border-color: var(--frame); }
+.studio-docs .book-search, .studio-docs .book-paths a { background: var(--card); }
+.studio-docs .book-paths a:is(:hover,:focus-visible) { background: var(--plum-soft); border-color: #8d68a5; }
+.studio-docs .book-breadcrumb { background: var(--plum-soft); }
+.studio-docs .screenshot-lightbox { background: var(--plum-deep); border-color: #87699e; }
+.studio-docs .screenshot-lightbox > button { background: var(--gold); border-color: var(--gold); color: #30203b; }
